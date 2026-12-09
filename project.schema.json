@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://epicollect.net/schemas/project/v2.2.9",
+  "$id": "https://epicollect.net/schemas/project/v2.2.10",
   "title": "Epicollect5 Project Export",
   "description": "Schema for the full Epicollect5 project envelope (JSON Schema Draft 2020-12, validated with opis/json-schema).",
   "type": "object",
@@ -1480,14 +1480,23 @@
       "unevaluatedProperties": false
     },
     "mappedInputs": {
-      "type": "object",
       "description": "A collection of mapped input entries, keyed by input reference.",
-      "patternProperties": {
-        "^[a-f0-9]{32}(_[a-f0-9]{13})+$": {
-          "$ref": "#/$defs/mappedInputEntry"
+      "oneOf": [
+        {
+          "type": "array",
+          "maxItems": 0,
+          "description": "Empty array when the form has no mappable inputs (PHP encodes an empty map as [])."
+        },
+        {
+          "type": "object",
+          "patternProperties": {
+            "^[a-f0-9]{32}(_[a-f0-9]{13})+$": {
+              "$ref": "#/$defs/mappedInputEntry"
+            }
+          },
+          "additionalProperties": false
         }
-      },
-      "additionalProperties": false
+      ]
     },
     "mappedInputEntry": {
       "type": "object",
@@ -1640,5 +1649,5 @@
       ]
     }
   },
-  "$comment": "v2.2.9 — 2026-12-09"
+  "$comment": "v2.2.10 — 2026-12-09"
 }
