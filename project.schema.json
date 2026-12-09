@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://epicollect.net/schemas/project/v2.2.8",
+  "$id": "https://epicollect.net/schemas/project/v2.2.9",
   "title": "Epicollect5 Project Export",
   "description": "Schema for the full Epicollect5 project envelope (JSON Schema Draft 2020-12, validated with opis/json-schema).",
   "type": "object",
@@ -1503,8 +1503,7 @@
       "properties": {
         "hide": {
           "type": "boolean",
-          "description": "Whether this input should be hidden in the mapping.",
-          "const": false
+          "description": "Whether this input is hidden from mapped exports. Defaults to false; users may set it to true in the mapping editor."
         },
         "group": {
           "description": "Mapped child inputs for a group, if applicable.",
@@ -1641,5 +1640,5 @@
       ]
     }
   },
-  "$comment": "v2.2.8 — 2026-04-28"
+  "$comment": "v2.2.9 — 2026-12-09"
 }
