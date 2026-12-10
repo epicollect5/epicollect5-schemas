@@ -1512,7 +1512,7 @@
       "properties": {
         "hide": {
           "type": "boolean",
-          "description": "Whether this input is hidden from mapped exports. Defaults to false; users may set it to true in the mapping editor."
+          "description": "Whether this input is hidden from mapped exports. Required: callers must always supply a boolean, even when the mapping editor initially sets it to false. Users may set it to true in the mapping editor."
         },
         "group": {
           "description": "Mapped child inputs for a group, if applicable.",
