@@ -90,7 +90,7 @@
       "properties": {
         "ref": {
           "type": "string",
-          "description": "Unique reference identifier for this form. Composed of the project ref (32-char lowercase hex UUID without dashes) followed by an underscore and a 13-char lowercase hex uniqid.",
+          "description": "Unique reference identifier for this form. Composed of the project ref (32-char lowercase hex UUID without dashes) followed by an underscore and a 13-character uniqid (lowercase hex for server-generated values; legacy clients generated alphanumeric base36 values, both accepted).",
           "pattern": "^[a-f0-9]{32}_[a-zA-Z0-9]{13}$",
           "examples": [
             "3f8e2a7b9c4d6f1e2a3b4c5d6e7f8901_a4f9b3c2d1e6f"
@@ -151,7 +151,7 @@
       "properties": {
         "ref": {
           "type": "string",
-          "description": "Unique reference identifier for this input. Format: {form_ref}_{13-char hex} for top-level inputs, with one additional _{13-char hex} segment per nesting level (branch/group children).",
+          "description": "Unique reference identifier for this input. Format: {form_ref}_{13-char segment} for top-level inputs, with one additional _{13-char segment} segment per nesting level (branch/group children). Segments are lowercase hex for server-generated values; legacy clients generated alphanumeric base36 values, both accepted.",
           "pattern": "^[a-f0-9]{32}(_[a-zA-Z0-9]{13})+$",
           "examples": [
             "3f8e2a7b9c4d6f1e2a3b4c5d6e7f8901_a4f9b3c2d1e6f_9b7c3a2d4e5f1",
@@ -662,8 +662,8 @@
                   {
                     "type": "string",
                     "pattern": "^[a-zA-Z0-9]{13}$",
-                    "description": "Must be a valid answer_ref (13-char lowercase hex) when set.",
-                    "$comment": "Format validated by schema (13-char hex). Existence check — that this answer_ref is present in possible_answers — cannot be expressed in JSON Schema and is enforced by application logic."
+                    "description": "Must be a valid answer_ref (13 alphanumeric characters) when set.",
+                    "$comment": "Format validated by schema (13 alphanumeric characters). Existence check — that this answer_ref is present in possible_answers — cannot be expressed in JSON Schema and is enforced by application logic."
                   }
                 ]
               },
@@ -701,8 +701,8 @@
                   {
                     "type": "string",
                     "pattern": "^[a-zA-Z0-9]{13}$",
-                    "description": "Must be a valid answer_ref (13-char lowercase hex) when set.",
-                    "$comment": "Format validated by schema (13-char hex). Existence check — that this answer_ref is present in possible_answers — cannot be expressed in JSON Schema and is enforced by application logic."
+                    "description": "Must be a valid answer_ref (13 alphanumeric characters) when set.",
+                    "$comment": "Format validated by schema (13 alphanumeric characters). Existence check — that this answer_ref is present in possible_answers — cannot be expressed in JSON Schema and is enforced by application logic."
                   }
                 ]
               },
@@ -740,8 +740,8 @@
                   {
                     "type": "string",
                     "pattern": "^[a-zA-Z0-9]{13}$",
-                    "description": "Must be a valid answer_ref (13-char lowercase hex) when set.",
-                    "$comment": "Format validated by schema (13-char hex). Existence check — that this answer_ref is present in possible_answers — cannot be expressed in JSON Schema and is enforced by application logic."
+                    "description": "Must be a valid answer_ref (13 alphanumeric characters) when set.",
+                    "$comment": "Format validated by schema (13 alphanumeric characters). Existence check — that this answer_ref is present in possible_answers — cannot be expressed in JSON Schema and is enforced by application logic."
                   }
                 ]
               },
@@ -792,8 +792,8 @@
                   {
                     "type": "string",
                     "pattern": "^[a-zA-Z0-9]{13}$",
-                    "description": "Must be a valid answer_ref (13-char lowercase hex) when set.",
-                    "$comment": "Format validated by schema (13-char hex). Existence check — that this answer_ref is present in possible_answers — cannot be expressed in JSON Schema and is enforced by application logic."
+                    "description": "Must be a valid answer_ref (13 alphanumeric characters) when set.",
+                    "$comment": "Format validated by schema (13 alphanumeric characters). Existence check — that this answer_ref is present in possible_answers — cannot be expressed in JSON Schema and is enforced by application logic."
                   }
                 ]
               }
@@ -839,8 +839,8 @@
                   {
                     "type": "string",
                     "pattern": "^[a-zA-Z0-9]{13}$",
-                    "description": "Must be a valid answer_ref (13-char lowercase hex) when set.",
-                    "$comment": "Format validated by schema (13-char hex). Existence check — that this answer_ref is present in possible_answers — cannot be expressed in JSON Schema and is enforced by application logic."
+                    "description": "Must be a valid answer_ref (13 alphanumeric characters) when set.",
+                    "$comment": "Format validated by schema (13 alphanumeric characters). Existence check — that this answer_ref is present in possible_answers — cannot be expressed in JSON Schema and is enforced by application logic."
                   }
                 ]
               }
@@ -1209,7 +1209,7 @@
         },
         "answer_ref": {
           "type": "string",
-          "description": "Unique reference identifier for this answer option. Always exactly 13 lowercase hexadecimal characters.",
+          "description": "Unique reference identifier for this answer option. Always exactly 13 alphanumeric characters (lowercase hex for server-generated values, legacy base36 otherwise).",
           "pattern": "^[a-zA-Z0-9]{13}$"
         }
       },
@@ -1261,7 +1261,7 @@
           ]
         },
         "answer_ref": {
-          "description": "The answer_ref value that triggers this jump. Must be null when 'when' is 'ALL' or 'NO_ANSWER_GIVEN'. Always exactly 13 lowercase hexadecimal characters when provided.",
+          "description": "The answer_ref value that triggers this jump. Must be null when 'when' is 'ALL' or 'NO_ANSWER_GIVEN'. Always exactly 13 alphanumeric characters when provided.",
           "oneOf": [
             {
               "type": "string",
@@ -1398,7 +1398,7 @@
           "pattern": "^[^<>]*$"
         },
         "entries_limits": {
-          "description": "Per-form or per-branch entry count limits. Either an empty array [] (no limits set) or an object keyed by a valid EC5 ref ({32-char hex} followed by one or more _{13-char hex} segments) with string-encoded integer values. e.g. {\"form_ref\": \"20\", \"branch_ref\": \"500\"}. '0' is accepted for backward compatibility but discouraged — prefer an empty array ([]) to indicate no limits. Upper bound is 50000.",
+          "description": "Per-form or per-branch entry count limits. Either an empty array [] (no limits set) or an object keyed by a valid EC5 ref ({32-char hex} followed by one or more _{13-char segment} segments) with string-encoded integer values. e.g. {\"form_ref\": \"20\", \"branch_ref\": \"500\"}. '0' is accepted for backward compatibility but discouraged — prefer an empty array ([]) to indicate no limits. Upper bound is 50000.",
           "oneOf": [
             {
               "type": "array",
@@ -1410,7 +1410,7 @@
               "description": "Object keyed by EC5 ref with string-encoded entry limits (0..50000).",
               "propertyNames": {
                 "pattern": "^[a-f0-9]{32}(_[a-zA-Z0-9]{13})+$",
-                "$comment": "Key must be a valid form ref or input ref — {32hex} followed by one or more _{13hex} segments."
+                "$comment": "Key must be a valid form ref or input ref — {32hex} followed by one or more _{13 alphanumeric} segments."
               },
               "additionalProperties": {
                 "type": "string",
