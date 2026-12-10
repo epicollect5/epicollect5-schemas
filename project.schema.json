@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://epicollect.net/schemas/project/v2.2.10",
+  "$id": "https://epicollect.net/schemas/project/v2.2.11",
   "title": "Epicollect5 Project Export",
   "description": "Schema for the full Epicollect5 project envelope (JSON Schema Draft 2020-12, validated with opis/json-schema).",
   "type": "object",
@@ -90,8 +90,8 @@
       "properties": {
         "ref": {
           "type": "string",
-          "description": "Unique reference identifier for this form. Composed of the project ref (32-char lowercase hex UUID without dashes) followed by an underscore and a 13-char lowercase hex uniqid.",
-          "pattern": "^[a-f0-9]{32}_[a-f0-9]{13}$",
+          "description": "Unique reference identifier for this form. Composed of the project ref (32-char lowercase hex UUID without dashes) followed by an underscore and a 13-character uniqid (lowercase hex for server-generated values; legacy clients generated alphanumeric base36 values, both accepted).",
+          "pattern": "^[a-f0-9]{32}_[a-zA-Z0-9]{13}$",
           "examples": [
             "3f8e2a7b9c4d6f1e2a3b4c5d6e7f8901_a4f9b3c2d1e6f"
           ]
@@ -151,8 +151,8 @@
       "properties": {
         "ref": {
           "type": "string",
-          "description": "Unique reference identifier for this input. Format: {form_ref}_{13-char hex} for top-level inputs, with one additional _{13-char hex} segment per nesting level (branch/group children).",
-          "pattern": "^[a-f0-9]{32}(_[a-f0-9]{13})+$",
+          "description": "Unique reference identifier for this input. Format: {form_ref}_{13-char segment} for top-level inputs, with one additional _{13-char segment} segment per nesting level (branch/group children). Segments are lowercase hex for server-generated values; legacy clients generated alphanumeric base36 values, both accepted.",
+          "pattern": "^[a-f0-9]{32}(_[a-zA-Z0-9]{13})+$",
           "examples": [
             "3f8e2a7b9c4d6f1e2a3b4c5d6e7f8901_a4f9b3c2d1e6f_9b7c3a2d4e5f1",
             "3f8e2a7b9c4d6f1e2a3b4c5d6e7f8901_a4f9b3c2d1e6f_9b7c3a2d4e5f1_6e4d2c1b0a9f8",
@@ -637,7 +637,7 @@
           }
         },
         {
-          "description": "dropdown: stored answer is the answer_ref (max 13 chars). possible_answers: min 1, max 300. Default must be null, empty string, or a valid answer_ref (^[a-f0-9]{13}$).",
+          "description": "dropdown: stored answer is the answer_ref (max 13 chars). possible_answers: min 1, max 300. Default must be null, empty string, or a valid answer_ref (^[a-zA-Z0-9]{13}$).",
           "if": {
             "properties": {
               "type": {
@@ -661,9 +661,9 @@
                   },
                   {
                     "type": "string",
-                    "pattern": "^[a-f0-9]{13}$",
-                    "description": "Must be a valid answer_ref (13-char lowercase hex) when set.",
-                    "$comment": "Format validated by schema (13-char hex). Existence check — that this answer_ref is present in possible_answers — cannot be expressed in JSON Schema and is enforced by application logic."
+                    "pattern": "^[a-zA-Z0-9]{13}$",
+                    "description": "Must be a valid answer_ref (13 alphanumeric characters) when set.",
+                    "$comment": "Format validated by schema (13 alphanumeric characters). Existence check — that this answer_ref is present in possible_answers — cannot be expressed in JSON Schema and is enforced by application logic."
                   }
                 ]
               },
@@ -676,7 +676,7 @@
           }
         },
         {
-          "description": "radio: stored answer is the answer_ref (max 13 chars). possible_answers: min 1, max 300. Default must be null, empty string, or a valid answer_ref (^[a-f0-9]{13}$).",
+          "description": "radio: stored answer is the answer_ref (max 13 chars). possible_answers: min 1, max 300. Default must be null, empty string, or a valid answer_ref (^[a-zA-Z0-9]{13}$).",
           "if": {
             "properties": {
               "type": {
@@ -700,9 +700,9 @@
                   },
                   {
                     "type": "string",
-                    "pattern": "^[a-f0-9]{13}$",
-                    "description": "Must be a valid answer_ref (13-char lowercase hex) when set.",
-                    "$comment": "Format validated by schema (13-char hex). Existence check — that this answer_ref is present in possible_answers — cannot be expressed in JSON Schema and is enforced by application logic."
+                    "pattern": "^[a-zA-Z0-9]{13}$",
+                    "description": "Must be a valid answer_ref (13 alphanumeric characters) when set.",
+                    "$comment": "Format validated by schema (13 alphanumeric characters). Existence check — that this answer_ref is present in possible_answers — cannot be expressed in JSON Schema and is enforced by application logic."
                   }
                 ]
               },
@@ -715,7 +715,7 @@
           }
         },
         {
-          "description": "checkbox: stored answer is the answer_ref (max 13 chars). possible_answers: min 1, max 300. Default must be null, empty string, or a valid answer_ref (^[a-f0-9]{13}$).",
+          "description": "checkbox: stored answer is the answer_ref (max 13 chars). possible_answers: min 1, max 300. Default must be null, empty string, or a valid answer_ref (^[a-zA-Z0-9]{13}$).",
           "if": {
             "properties": {
               "type": {
@@ -739,9 +739,9 @@
                   },
                   {
                     "type": "string",
-                    "pattern": "^[a-f0-9]{13}$",
-                    "description": "Must be a valid answer_ref (13-char lowercase hex) when set.",
-                    "$comment": "Format validated by schema (13-char hex). Existence check — that this answer_ref is present in possible_answers — cannot be expressed in JSON Schema and is enforced by application logic."
+                    "pattern": "^[a-zA-Z0-9]{13}$",
+                    "description": "Must be a valid answer_ref (13 alphanumeric characters) when set.",
+                    "$comment": "Format validated by schema (13 alphanumeric characters). Existence check — that this answer_ref is present in possible_answers — cannot be expressed in JSON Schema and is enforced by application logic."
                   }
                 ]
               },
@@ -754,7 +754,7 @@
           }
         },
         {
-          "description": "searchsingle: possible_answers min 1, max 1000. LIMIT: the combined count of searchsingle and searchmultiple inputs across ALL forms in the project must not exceed 5 (searchMaxCount=5). Application logic must enforce this project-level constraint. Default must be null, empty string, or a valid answer_ref (^[a-f0-9]{13}$).",
+          "description": "searchsingle: possible_answers min 1, max 1000. LIMIT: the combined count of searchsingle and searchmultiple inputs across ALL forms in the project must not exceed 5 (searchMaxCount=5). Application logic must enforce this project-level constraint. Default must be null, empty string, or a valid answer_ref (^[a-zA-Z0-9]{13}$).",
           "if": {
             "properties": {
               "type": {
@@ -791,9 +791,9 @@
                   },
                   {
                     "type": "string",
-                    "pattern": "^[a-f0-9]{13}$",
-                    "description": "Must be a valid answer_ref (13-char lowercase hex) when set.",
-                    "$comment": "Format validated by schema (13-char hex). Existence check — that this answer_ref is present in possible_answers — cannot be expressed in JSON Schema and is enforced by application logic."
+                    "pattern": "^[a-zA-Z0-9]{13}$",
+                    "description": "Must be a valid answer_ref (13 alphanumeric characters) when set.",
+                    "$comment": "Format validated by schema (13 alphanumeric characters). Existence check — that this answer_ref is present in possible_answers — cannot be expressed in JSON Schema and is enforced by application logic."
                   }
                 ]
               }
@@ -801,7 +801,7 @@
           }
         },
         {
-          "description": "searchmultiple: possible_answers min 1, max 1000. LIMIT: the combined count of searchsingle and searchmultiple inputs across ALL forms in the project must not exceed 5 (searchMaxCount=5). Application logic must enforce this project-level constraint. Default must be null, empty string, or a valid answer_ref (^[a-f0-9]{13}$).",
+          "description": "searchmultiple: possible_answers min 1, max 1000. LIMIT: the combined count of searchsingle and searchmultiple inputs across ALL forms in the project must not exceed 5 (searchMaxCount=5). Application logic must enforce this project-level constraint. Default must be null, empty string, or a valid answer_ref (^[a-zA-Z0-9]{13}$).",
           "if": {
             "properties": {
               "type": {
@@ -838,9 +838,9 @@
                   },
                   {
                     "type": "string",
-                    "pattern": "^[a-f0-9]{13}$",
-                    "description": "Must be a valid answer_ref (13-char lowercase hex) when set.",
-                    "$comment": "Format validated by schema (13-char hex). Existence check — that this answer_ref is present in possible_answers — cannot be expressed in JSON Schema and is enforced by application logic."
+                    "pattern": "^[a-zA-Z0-9]{13}$",
+                    "description": "Must be a valid answer_ref (13 alphanumeric characters) when set.",
+                    "$comment": "Format validated by schema (13 alphanumeric characters). Existence check — that this answer_ref is present in possible_answers — cannot be expressed in JSON Schema and is enforced by application logic."
                   }
                 ]
               }
@@ -1209,8 +1209,8 @@
         },
         "answer_ref": {
           "type": "string",
-          "description": "Unique reference identifier for this answer option. Always exactly 13 lowercase hexadecimal characters.",
-          "pattern": "^[a-f0-9]{13}$"
+          "description": "Unique reference identifier for this answer option. Always exactly 13 alphanumeric characters (lowercase hex for server-generated values, legacy base36 otherwise).",
+          "pattern": "^[a-zA-Z0-9]{13}$"
         }
       },
       "examples": [
@@ -1240,7 +1240,7 @@
             },
             {
               "type": "string",
-              "pattern": "^[a-f0-9]{32}(_[a-f0-9]{13})+$",
+              "pattern": "^[a-f0-9]{32}(_[a-zA-Z0-9]{13})+$",
               "description": "Ref of the target input — must be a valid EC5 input ref."
             }
           ],
@@ -1261,11 +1261,11 @@
           ]
         },
         "answer_ref": {
-          "description": "The answer_ref value that triggers this jump. Must be null when 'when' is 'ALL' or 'NO_ANSWER_GIVEN'. Always exactly 13 lowercase hexadecimal characters when provided.",
+          "description": "The answer_ref value that triggers this jump. Must be null when 'when' is 'ALL' or 'NO_ANSWER_GIVEN'. Always exactly 13 alphanumeric characters when provided.",
           "oneOf": [
             {
               "type": "string",
-              "pattern": "^[a-f0-9]{13}$"
+              "pattern": "^[a-zA-Z0-9]{13}$"
             },
             {
               "type": "null"
@@ -1398,7 +1398,7 @@
           "pattern": "^[^<>]*$"
         },
         "entries_limits": {
-          "description": "Per-form or per-branch entry count limits. Either an empty array [] (no limits set) or an object keyed by a valid EC5 ref ({32-char hex} followed by one or more _{13-char hex} segments) with string-encoded integer values. e.g. {\"form_ref\": \"20\", \"branch_ref\": \"500\"}. '0' is accepted for backward compatibility but discouraged — prefer an empty array ([]) to indicate no limits. Upper bound is 50000.",
+          "description": "Per-form or per-branch entry count limits. Either an empty array [] (no limits set) or an object keyed by a valid EC5 ref ({32-char hex} followed by one or more _{13-char segment} segments) with string-encoded integer values. e.g. {\"form_ref\": \"20\", \"branch_ref\": \"500\"}. '0' is accepted for backward compatibility but discouraged — prefer an empty array ([]) to indicate no limits. Upper bound is 50000.",
           "oneOf": [
             {
               "type": "array",
@@ -1409,8 +1409,8 @@
               "type": "object",
               "description": "Object keyed by EC5 ref with string-encoded entry limits (0..50000).",
               "propertyNames": {
-                "pattern": "^[a-f0-9]{32}(_[a-f0-9]{13})+$",
-                "$comment": "Key must be a valid form ref or input ref — {32hex} followed by one or more _{13hex} segments."
+                "pattern": "^[a-f0-9]{32}(_[a-zA-Z0-9]{13})+$",
+                "$comment": "Key must be a valid form ref or input ref — {32hex} followed by one or more _{13 alphanumeric} segments."
               },
               "additionalProperties": {
                 "type": "string",
@@ -1462,7 +1462,7 @@
           "type": "object",
           "description": "Mapped forms, keyed by form reference.",
           "patternProperties": {
-            "^[a-f0-9]{32}_[a-f0-9]{13}$": {
+            "^[a-f0-9]{32}_[a-zA-Z0-9]{13}$": {
               "$ref": "#/$defs/mappedInputs"
             }
           },
@@ -1490,7 +1490,7 @@
         {
           "type": "object",
           "patternProperties": {
-            "^[a-f0-9]{32}(_[a-f0-9]{13})+$": {
+            "^[a-f0-9]{32}(_[a-zA-Z0-9]{13})+$": {
               "$ref": "#/$defs/mappedInputEntry"
             }
           },
@@ -1512,7 +1512,7 @@
       "properties": {
         "hide": {
           "type": "boolean",
-          "description": "Whether this input is hidden from mapped exports. Defaults to false; users may set it to true in the mapping editor."
+          "description": "Whether this input is hidden from mapped exports. Required: callers must always supply a boolean, even when the mapping editor initially sets it to false. Users may set it to true in the mapping editor."
         },
         "group": {
           "description": "Mapped child inputs for a group, if applicable.",
@@ -1525,7 +1525,7 @@
             {
               "type": "object",
               "patternProperties": {
-                "^[a-f0-9]{32}(_[a-f0-9]{13})+$": {
+                "^[a-f0-9]{32}(_[a-zA-Z0-9]{13})+$": {
                   "$ref": "#/$defs/mappedInputEntry"
                 }
               },
@@ -1546,7 +1546,7 @@
             {
               "type": "object",
               "patternProperties": {
-                "^[a-f0-9]{32}(_[a-f0-9]{13})+$": {
+                "^[a-f0-9]{32}(_[a-zA-Z0-9]{13})+$": {
                   "$ref": "#/$defs/mappedInputEntry"
                 }
               },
@@ -1582,7 +1582,7 @@
             {
               "type": "object",
               "patternProperties": {
-                "^[a-f0-9]{13}$": {
+                "^[a-zA-Z0-9]{13}$": {
                   "$ref": "#/$defs/mappedPossibleAnswerValue"
                 }
               },
@@ -1608,7 +1608,7 @@
           "properties": {
             "ref": {
               "type": "string",
-              "pattern": "^[a-f0-9]{32}(_[a-f0-9]{13})+$"
+              "pattern": "^[a-f0-9]{32}(_[a-zA-Z0-9]{13})+$"
             }
           }
         }
@@ -1642,12 +1642,12 @@
           "properties": {
             "answer_ref": {
               "type": "string",
-              "pattern": "^[a-f0-9]{13}$"
+              "pattern": "^[a-zA-Z0-9]{13}$"
             }
           }
         }
       ]
     }
   },
-  "$comment": "v2.2.10 — 2026-12-09"
+  "$comment": "v2.2.11 — 2026-12-09"
 }
