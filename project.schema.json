@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://epicollect.net/schemas/project/v2.2.12",
+  "$id": "https://epicollect.net/schemas/project/v3.0.0",
   "title": "Epicollect5 Project Export",
   "description": "Schema for the full Epicollect5 project envelope (JSON Schema Draft 2020-12, validated with opis/json-schema).",
   "type": "object",
@@ -1655,5 +1655,5 @@
       ]
     }
   },
-  "$comment": "v2.2.12 — 2026-12-13"
+  "$comment": "v3.0.0 — 2026-12-16"
 }
