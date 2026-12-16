@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://epicollect.net/schemas/project/v2.2.11",
+  "$id": "https://epicollect.net/schemas/project/v3.0.0",
   "title": "Epicollect5 Project Export",
   "description": "Schema for the full Epicollect5 project envelope (JSON Schema Draft 2020-12, validated with opis/json-schema).",
   "type": "object",
@@ -187,7 +187,8 @@
         },
         "question": {
           "type": "string",
-          "description": "The question text shown to the user (may contain HTML entities). Max 255 characters for all input types except readme. Readme has no schema length limit — app logic enforces 1000 decoded chars. Literal < and > are forbidden — use &lt; and &gt; instead.",
+          "description": "The question text shown to the user (may contain HTML entities). Min 1 character. Max 255 characters for all input types except readme. Readme has no schema length limit — app logic enforces 1000 decoded chars. Literal < and > are forbidden — use &lt; and &gt; instead.",
+          "minLength": 1,
           "pattern": "^[^<>]*$",
           "$comment": "maxLength is intentionally absent from this base definition. The 255-char limit is enforced per input type via allOf conditionals. readme inputs are excluded from the length limit here because their HTML-encoded content inflates raw string length beyond the decoded text length."
         },
@@ -1203,7 +1204,8 @@
       "properties": {
         "answer": {
           "type": "string",
-          "description": "The display label for this answer option. Max 250 characters. Literal < and > are forbidden — use &lt; and &gt; instead. Emojis are not allowed (enforced by application logic).",
+          "description": "The display label for this answer option. Min 1, max 250 characters. Literal < and > are forbidden — use &lt; and &gt; instead. Emojis are not allowed (enforced by application logic).",
+          "minLength": 1,
           "maxLength": 250,
           "pattern": "^[^<>]*$"
         },
@@ -1456,7 +1458,9 @@
       "properties": {
         "name": {
           "type": "string",
-          "description": "Name of the mapping."
+          "description": "Name of the mapping. Min 3, max 10 characters.",
+          "minLength": 3,
+          "maxLength": 10
         },
         "forms": {
           "type": "object",
@@ -1624,7 +1628,9 @@
       "properties": {
         "map_to": {
           "type": "string",
-          "description": "The display label of the answer option."
+          "description": "The display label of the answer option. Min 1, max 250 characters.",
+          "minLength": 1,
+          "maxLength": 250
         }
       },
       "unevaluatedProperties": false
@@ -1649,5 +1655,5 @@
       ]
     }
   },
-  "$comment": "v2.2.11 — 2026-12-09"
+  "$comment": "v3.0.0 — 2026-12-16"
 }
