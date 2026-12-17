@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://epicollect.net/schemas/project/v3.0.0",
+  "$id": "https://epicollect.net/schemas/project/v4.0.0",
   "title": "Epicollect5 Project Export",
   "description": "Schema for the full Epicollect5 project envelope (JSON Schema Draft 2020-12, validated with opis/json-schema).",
   "type": "object",
@@ -276,16 +276,16 @@
         },
         "branch": {
           "type": "array",
-          "description": "Child inputs collected as a repeatable sub-form. Non-empty only when type is 'branch'. Must be empty for all other types.",
+          "description": "Child inputs collected as a repeatable sub-form. Non-empty only when type is 'branch'. Must be empty for all other types. Children may include group inputs, but not other branch inputs.",
           "items": {
-            "$ref": "#/$defs/input"
+            "$ref": "#/$defs/branchChild"
           }
         },
         "group": {
           "type": "array",
-          "description": "Child inputs displayed as an inline group. Non-empty only when type is 'group'. Must be empty for all other types.",
+          "description": "Child inputs displayed as an inline group. Non-empty only when type is 'group'. Must be empty for all other types. Children cannot include group or branch inputs.",
           "items": {
-            "$ref": "#/$defs/input"
+            "$ref": "#/$defs/groupChild"
           }
         }
       },
@@ -1193,6 +1193,42 @@
         }
       ]
     },
+    "branchChild": {
+      "description": "Input nested in a branch. Branch children may contain group inputs, but not other branch inputs.",
+      "allOf": [
+        {
+          "$ref": "#/$defs/input"
+        },
+        {
+          "properties": {
+            "branch": {
+              "type": "array",
+              "maxItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "groupChild": {
+      "description": "Input nested in a group. Group children cannot contain group or branch inputs.",
+      "allOf": [
+        {
+          "$ref": "#/$defs/input"
+        },
+        {
+          "properties": {
+            "group": {
+              "type": "array",
+              "maxItems": 0
+            },
+            "branch": {
+              "type": "array",
+              "maxItems": 0
+            }
+          }
+        }
+      ]
+    },
     "possibleAnswer": {
       "type": "object",
       "title": "Possible Answer",
@@ -1655,5 +1691,5 @@
       ]
     }
   },
-  "$comment": "v3.0.0 — 2026-12-16"
+  "$comment": "v4.0.0 — 2026-12-17"
 }
