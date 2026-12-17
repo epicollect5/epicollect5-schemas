@@ -1,0 +1,356 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://epicollect.net/schemas/project-extra/v1.0.0",
+  "title": "Epicollect5 Project Extra",
+  "description": "Derived project structure served to clients (forms, inputs and project details). This is the canonical runtime output of ProjectExtraService, built from a sanitised project definition. Legacy stored copies may use older shapes.",
+  "type": "object",
+  "required": [
+    "forms",
+    "inputs",
+    "project"
+  ],
+  "properties": {
+    "forms": {
+      "type": "object",
+      "description": "Form extra data, keyed by form ref.",
+      "patternProperties": {
+        "^[a-f0-9]{32}_[a-zA-Z0-9]{13}$": {
+          "$ref": "#/$defs/formExtra"
+        }
+      },
+      "additionalProperties": false
+    },
+    "inputs": {
+      "type": "object",
+      "description": "Input data, keyed by input ref (including nested group and branch inputs).",
+      "patternProperties": {
+        "^[a-f0-9]{32}(_[a-zA-Z0-9]{13})+$": {
+          "$ref": "#/$defs/inputExtra"
+        }
+      },
+      "additionalProperties": false
+    },
+    "project": {
+      "$ref": "#/$defs/projectExtra"
+    }
+  },
+  "unevaluatedProperties": false,
+  "$defs": {
+    "inputExtra": {
+      "type": "object",
+      "required": [
+        "data"
+      ],
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/inputData"
+        }
+      },
+      "unevaluatedProperties": false
+    },
+    "inputData": {
+      "type": "object",
+      "description": "The input as stored in the definition, with its own children cleared.",
+      "required": [
+        "ref",
+        "type",
+        "question"
+      ],
+      "properties": {
+        "ref": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "question": {
+          "type": "string"
+        },
+        "group": {
+          "type": "array"
+        },
+        "branch": {
+          "type": "array"
+        }
+      },
+      "additionalProperties": true
+    },
+    "formExtra": {
+      "type": "object",
+      "required": [
+        "group",
+        "lists",
+        "branch",
+        "inputs",
+        "details"
+      ],
+      "properties": {
+        "group": {
+          "$ref": "#/$defs/refChildren"
+        },
+        "branch": {
+          "$ref": "#/$defs/refChildren"
+        },
+        "inputs": {
+          "type": "array",
+          "description": "Top-level input refs, in definition order.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "lists": {
+          "$ref": "#/$defs/lists"
+        },
+        "details": {
+          "$ref": "#/$defs/formDetails"
+        }
+      },
+      "unevaluatedProperties": false
+    },
+    "formDetails": {
+      "type": "object",
+      "description": "The form from the definition plus has_location.",
+      "required": [
+        "ref",
+        "name",
+        "slug",
+        "type",
+        "inputs",
+        "has_location"
+      ],
+      "properties": {
+        "ref": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "type": {
+          "const": "hierarchy"
+        },
+        "inputs": {
+          "type": "array"
+        },
+        "has_location": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true
+    },
+    "refChildren": {
+      "description": "Container ref -> child input refs. Empty maps encode as [] in PHP.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "array",
+          "maxItems": 0
+        }
+      ]
+    },
+    "lists": {
+      "type": "object",
+      "required": [
+        "location_inputs",
+        "multiple_choice_inputs"
+      ],
+      "properties": {
+        "location_inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/locationInput"
+          }
+        },
+        "multiple_choice_inputs": {
+          "type": "object",
+          "required": [
+            "form",
+            "branch"
+          ],
+          "properties": {
+            "form": {
+              "$ref": "#/$defs/multipleChoiceList"
+            },
+            "branch": {
+              "$ref": "#/$defs/multipleChoiceList"
+            }
+          },
+          "unevaluatedProperties": false
+        }
+      },
+      "unevaluatedProperties": false
+    },
+    "locationInput": {
+      "type": "object",
+      "required": [
+        "question",
+        "input_ref",
+        "branch_ref"
+      ],
+      "properties": {
+        "question": {
+          "type": "string"
+        },
+        "input_ref": {
+          "type": "string"
+        },
+        "branch_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "unevaluatedProperties": false
+    },
+    "multipleChoiceList": {
+      "description": "Optional order plus one entry per multiple-choice input, keyed by input ref. Empty lists encode as [] in PHP.",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "order": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "patternProperties": {
+            "^[a-f0-9]{32}(_[a-zA-Z0-9]{13})+$": {
+              "$ref": "#/$defs/multipleChoiceEntry"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "array",
+          "maxItems": 0
+        }
+      ]
+    },
+    "multipleChoiceEntry": {
+      "type": "object",
+      "required": [
+        "question",
+        "possible_answers"
+      ],
+      "properties": {
+        "question": {
+          "type": "string"
+        },
+        "possible_answers": {
+          "$ref": "#/$defs/possibleAnswers"
+        }
+      },
+      "unevaluatedProperties": false
+    },
+    "possibleAnswers": {
+      "description": "Answer ref -> label. Empty maps encode as [] in PHP.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        {
+          "type": "array",
+          "maxItems": 0
+        }
+      ]
+    },
+    "projectExtra": {
+      "type": "object",
+      "required": [
+        "forms",
+        "details",
+        "entries_limits"
+      ],
+      "properties": {
+        "forms": {
+          "type": "array",
+          "description": "Form refs, in definition order.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "details": {
+          "$ref": "#/$defs/projectDetails"
+        },
+        "entries_limits": {
+          "description": "Project entry limits. Empty encodes as [] in PHP.",
+          "oneOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "array",
+              "maxItems": 0
+            }
+          ]
+        }
+      },
+      "unevaluatedProperties": false
+    },
+    "projectDetails": {
+      "type": "object",
+      "required": [
+        "ref",
+        "name",
+        "slug",
+        "access",
+        "status",
+        "logo_url",
+        "visibility",
+        "small_description",
+        "description",
+        "category"
+      ],
+      "properties": {
+        "ref": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "access": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "logo_url": {
+          "type": "string"
+        },
+        "visibility": {
+          "type": "string"
+        },
+        "small_description": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        }
+      },
+      "unevaluatedProperties": false
+    }
+  },
+  "$comment": "v1.0.0 — 2026-12-17"
+}

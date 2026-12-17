@@ -9,6 +9,7 @@ The schemas use [JSON Schema Draft 2020-12](https://json-schema.org/draft/2020-1
 | File                               | Describes                                    |
 |------------------------------------|----------------------------------------------|
 | `project.schema.json`              | Epicollect5 project definition and mapping   |
+| `project-extra.schema.json`        | Derived project structure served to clients |
 | `entry-payload.schema.json`        | Entry upload payloads                        |
 | `branch-entry-payload.schema.json` | Branch entry upload payloads                 |
 | `file-entry-payload.schema.json`   | JSON data carried with file uploads          |
