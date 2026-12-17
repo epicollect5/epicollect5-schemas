@@ -75,10 +75,12 @@
           "type": "string"
         },
         "group": {
-          "type": "array"
+          "type": "array",
+          "maxItems": 0
         },
         "branch": {
-          "type": "array"
+          "type": "array",
+          "maxItems": 0
         }
       },
       "additionalProperties": true
@@ -103,7 +105,8 @@
           "type": "array",
           "description": "Top-level input refs, in definition order.",
           "items": {
-            "type": "string"
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}(_[a-zA-Z0-9]{13})+$"
           }
         },
         "lists": {
@@ -297,14 +300,21 @@
           "$ref": "#/$defs/projectDetails"
         },
         "entries_limits": {
-          "description": "Project entry limits. Empty encodes as [] in PHP.",
+          "description": "Per-form or per-branch entry count limits. Either an empty array [] (no limits set) or an object keyed by a valid EC5 ref with string-encoded integer values (0..50000).",
           "oneOf": [
-            {
-              "type": "object"
-            },
             {
               "type": "array",
               "maxItems": 0
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "pattern": "^[a-f0-9]{32}(_[a-zA-Z0-9]{13})+$"
+              },
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^(?:0|[1-9][0-9]{0,3}|[1-4][0-9]{4}|50000)$"
+              }
             }
           ]
         }
@@ -336,16 +346,29 @@
           "type": "string"
         },
         "access": {
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "public",
+            "private"
+          ]
         },
         "status": {
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "active",
+            "locked",
+            "trashed"
+          ]
         },
         "logo_url": {
           "type": "string"
         },
         "visibility": {
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "hidden",
+            "listed"
+          ]
         },
         "small_description": {
           "type": "string"
@@ -354,7 +377,16 @@
           "type": "string"
         },
         "category": {
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "general",
+            "social",
+            "art",
+            "humanities",
+            "biology",
+            "economics",
+            "science"
+          ]
         }
       },
       "unevaluatedProperties": false
