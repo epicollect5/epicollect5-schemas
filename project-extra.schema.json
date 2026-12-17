@@ -21,14 +21,22 @@
       "additionalProperties": false
     },
     "inputs": {
-      "type": "object",
-      "description": "Input data, keyed by input ref (including nested group and branch inputs).",
-      "patternProperties": {
-        "^[a-f0-9]{32}(_[a-zA-Z0-9]{13})+$": {
-          "$ref": "#/$defs/inputExtra"
+      "description": "Input data, keyed by input ref (including nested group and branch inputs). Empty maps encode as [] in PHP.",
+      "oneOf": [
+        {
+          "type": "object",
+          "patternProperties": {
+            "^[a-f0-9]{32}(_[a-zA-Z0-9]{13})+$": {
+              "$ref": "#/$defs/inputExtra"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "array",
+          "maxItems": 0
         }
-      },
-      "additionalProperties": false
+      ]
     },
     "project": {
       "$ref": "#/$defs/projectExtra"
