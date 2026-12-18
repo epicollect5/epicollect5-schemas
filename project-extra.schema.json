@@ -193,7 +193,22 @@
               "$ref": "#/$defs/multipleChoiceList"
             },
             "branch": {
-              "$ref": "#/$defs/multipleChoiceList"
+              "description": "Owning branch ref -> its multiple-choice inputs and order. Empty encodes as [].",
+              "oneOf": [
+                {
+                  "type": "object",
+                  "patternProperties": {
+                    "^[a-f0-9]{32}(_[a-zA-Z0-9]{13})+$": {
+                      "$ref": "#/$defs/multipleChoiceList"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "array",
+                  "maxItems": 0
+                }
+              ]
             }
           },
           "unevaluatedProperties": false
