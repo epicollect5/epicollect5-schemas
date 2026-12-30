@@ -1,0 +1,14 @@
+project.schema.json
+  h_2231ff2aa93473 3,236,243,1694
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f10934ff1d1adc8227f3c662cfe4fbbba9ebf918",
+  "prompts": {},
+  "humans": {
+    "h_2231ff2aa93473": {
+      "author": "Mirko <mirko.menegazzo@gmail.com>"
+    }
+  }
+}
