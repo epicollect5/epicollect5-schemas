@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://epicollect.net/schemas/project/v4.0.0",
+  "$id": "https://epicollect.net/schemas/project/v4.1.0",
   "title": "Epicollect5 Project Export",
   "description": "Schema for the full Epicollect5 project envelope (JSON Schema Draft 2020-12, validated with opis/json-schema).",
   "type": "object",
@@ -233,14 +233,14 @@
           "$ref": "#/$defs/numericString"
         },
         "regex": {
-          "description": "Regular-expression validation pattern applied to the user's answer. Max 50 characters. Null or empty string when not set. Literal < and > are forbidden — use &lt; and &gt; instead. Emojis are not allowed (enforced by application logic).",
+          "description": "Regular-expression validation pattern applied to the user's answer. Max 100 characters. Null or empty string when not set. Literal < and > are forbidden — use &lt; and &gt; instead. Emojis are not allowed (enforced by application logic).",
           "oneOf": [
             {
               "type": "null"
             },
             {
               "type": "string",
-              "maxLength": 50,
+              "maxLength": 100,
               "pattern": "^[^<>]*$"
             }
           ]
@@ -1691,5 +1691,5 @@
       ]
     }
   },
-  "$comment": "v4.0.0 — 2026-12-17"
+  "$comment": "v4.1.0 — 2026-12-30"
 }
