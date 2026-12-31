@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://epicollect.net/schemas/project/v4.1.0",
+  "$id": "https://epicollect.net/schemas/project/v5.0.0",
   "title": "Epicollect5 Project Export",
   "description": "Schema for the full Epicollect5 project envelope (JSON Schema Draft 2020-12, validated with opis/json-schema).",
   "type": "object",
@@ -98,9 +98,9 @@
         },
         "name": {
           "type": "string",
-          "description": "Human-readable form name. Max 50 characters. Alphanumeric characters, spaces, hyphens and underscores only. Literal < and > are forbidden — use &lt; and &gt; instead. Emojis are not allowed (enforced by application logic).",
+          "description": "Human-readable form name. Max 50 characters. Alphanumeric characters, single spaces, hyphens and underscores only; no leading, trailing or consecutive spaces. Literal < and > are forbidden — use &lt; and &gt; instead. Emojis are not allowed (enforced by application logic).",
           "maxLength": 50,
-          "pattern": "^[a-zA-Z0-9_ -]+$"
+          "pattern": "^[a-zA-Z0-9_-]+( [a-zA-Z0-9_-]+)*$"
         },
         "slug": {
           "type": "string",
@@ -1339,10 +1339,10 @@
         },
         "name": {
           "type": "string",
-          "description": "Human-readable project name. Min 3, max 50 characters. Alphanumeric characters, spaces and underscores only. Literal < and > are forbidden — use &lt; and &gt; instead. Emojis are not allowed (enforced by application logic).",
+          "description": "Human-readable project name. Min 3, max 50 characters. Alphanumeric characters, single spaces and underscores only; no leading, trailing or consecutive spaces. Literal < and > are forbidden — use &lt; and &gt; instead. Emojis are not allowed (enforced by application logic).",
           "minLength": 3,
           "maxLength": 50,
-          "pattern": "^[a-zA-Z0-9 _]+$"
+          "pattern": "^[a-zA-Z0-9_]+( [a-zA-Z0-9_]+)*$"
         },
         "slug": {
           "type": "string",
@@ -1691,5 +1691,5 @@
       ]
     }
   },
-  "$comment": "v4.1.0 — 2026-12-30"
+  "$comment": "v5.0.0 — 2026-12-31"
 }
